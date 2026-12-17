@@ -4,7 +4,7 @@
 
 **Design billboards in game — images or text, 12 templates, slideshows with 13 transitions and player rentals.**
 
-![version](https://img.shields.io/badge/version-0.2.3-3b82f6?style=for-the-badge) ![FiveM](https://img.shields.io/badge/FiveM-resource-f97316?style=for-the-badge) ![frameworks](https://img.shields.io/badge/frameworks-QBCore%20%2F%20Qbox%20%2F%20ESX-22c55e?style=for-the-badge) ![languages](https://img.shields.io/badge/languages-15-a855f7?style=for-the-badge) ![config](https://img.shields.io/badge/config-in%20game-0ea5e9?style=for-the-badge)
+![version](https://img.shields.io/badge/version-0.2.4-3b82f6?style=for-the-badge) ![FiveM](https://img.shields.io/badge/FiveM-resource-f97316?style=for-the-badge) ![frameworks](https://img.shields.io/badge/frameworks-QBCore%20%2F%20Qbox%20%2F%20ESX-22c55e?style=for-the-badge) ![languages](https://img.shields.io/badge/languages-15-a855f7?style=for-the-badge) ![config](https://img.shields.io/badge/config-in%20game-0ea5e9?style=for-the-badge)
 
 </div>
 
@@ -30,22 +30,36 @@ Billboard creator for FiveM: design advertising boards in game and place them an
 - Works with every framework and inventory supported by bxnde-bridge
 
 ## Requirements
-
 - [oxmysql](https://github.com/overextended/oxmysql)
-- bxnde-bridge >= 0.11.0
+- bxnde-bridge 0.19.0 or newer
+- A framework: QBCore, Qbox, ESX or qs-core (or none, for the standalone parts)
+- Optional: bxnde-interface (the bxnde look for notifications, menus, key hints...)
 
 ## Installation
 
-1. Put the `bxnde-billboard` folder in your resources.
-2. `server.cfg`:
-   ```
+1. **Download** `bxnde-billboard` from the [Cfx.re portal](https://portal.cfx.re/assets/granted-assets) (Granted assets) and unzip it.
+2. **Put the folder** in your resources, for example `resources/[bxnde]/bxnde-billboard`. Keep the folder name `bxnde-billboard`: exports and events use it.
+3. **Install bxnde-bridge** 0.19.0 or newer (free, it connects the script to your framework, inventory, notify...) and [oxmysql](https://github.com/overextended/oxmysql) if you have not yet.
+4. **server.cfg**: start it after oxmysql, your framework, your inventory and bxnde-bridge:
+   ```cfg
    ensure oxmysql
+   ensure qb-core              # your framework: qb-core / qbx_core / es_extended / qs-core
+   ensure ox_inventory         # your inventory (any supported one)
    ensure bxnde-bridge
+   ensure bxnde-interface      # optional: the bxnde UI
    ensure bxnde-billboard
    ```
-3. In game: `/billboardcreator` → New billboard → content → Place in game → Save.
+5. **Permissions**: the settings panel opens for players with the `command` ACE (usually admins); the `bxnde-billboard.admin` ACE always has full access:
+   ```cfg
+   add_ace group.admin command allow
+   add_principal identifier.fivem:1234567 group.admin   # you
+   ```
+   Who can do what is then set in game. Locked out? Server console: `bxnde-billboard:resetperms`.
+6. **Start the server.** No SQL import: the `bxnde_billboard_*` tables are created automatically. The console shows `[bxnde-billboard] started (v0.2.4)`.
+7. **Set it up in game**:
+   - `/billboardcreator` → **New billboard** → content → **Place in game** → **Save**.
 
-No SQL import is needed, the `bxnde_billboard_*` tables are created automatically.
+**Updating**: download the new version, replace the `bxnde-billboard` folder and restart it. Settings and data stay in the database (older data is converted on the first start). The server console tells you when an update is out.
 
 ## Commands
 
